@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Allagan Simulacrum — Free FFXIV Raid Practice Simulator</title>
+    <meta
+      name="description"
+      content="Free single-player browser-based FFXIV raid practice simulator in retro HD-2D pixel art. Practice Forked Tower: Magic (Extreme) Necrophobia (Death Shroud 1, Dig Three Graves, Fertile Ground) and TEA Phase 4 (Perfect Alexander: Final Word, Fate Calibration Alpha & Beta, Almighty Judgment) with AI party bots."
+    />
+    <meta
+      name="keywords"
+      content="FFXIV simulator, Final Fantasy XIV raid sim, Allagan Simulacrum, Forked Tower Magic Extreme, Necrophobia simulator, Death Shroud, Dig Three Graves, Fertile Ground, Spell Procession, TEA Phase 4 simulator, Perfect Alexander, Final Word, Fate Calibration Alpha, Fate Calibration Beta, Almighty Judgment"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://beletre.github.io/allagan-simulacrum/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Allagan Simulacrum — Free FFXIV Raid Practice Simulator" />
+    <meta
+      property="og:description"
+      content="Free single-player browser FFXIV raid mechanics practice simulator in retro HD-2D pixel art featuring Necrophobia (Forked Tower: Magic Extreme) and TEA Phase 4 (Perfect Alexander)."
+    />
+    <meta property="og:url" content="https://beletre.github.io/allagan-simulacrum/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Allagan Simulacrum — FFXIV Raid Simulator" />
+    <meta
+      name="twitter:description"
+      content="Free single-player browser FFXIV raid practice simulator in retro HD-2D pixel art."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Allagan Simulacrum",
+        "description": "Free single-player browser-based FFXIV raid practice simulator in retro HD-2D pixel art with AI party bots where needed.",
+        "genre": ["Simulation", "Practice Tool"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser (HTML5)",
+        "playMode": "SinglePlayer",
+        "isAccessibleForFree": true,
+        "url": "https://naminar.itch.io/allagan-simulacrum",
+        "sameAs": [
+          "https://naminar.itch.io/allagan-simulacrum",
+          "https://github.com/Beletre/allagan-simulacrum"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Naminar",
+          "url": "https://naminar.itch.io"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #000000;
+        --bg-panel: #12141a;
+        --bg-sub: #1c1f29;
+        --bg-chip: #292b31;
+        --border: #333745;
+        --gold: #c8a962;
+        --gold-bright: #f6d56b;
+        --accent: #fa5c5c;
+        --accent-shadow: #e54747;
+        --cyan: #38bdf8;
+        --text: #e6dfd0;
+        --muted: #9aa3b5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top center, #0e1322 0%, var(--bg) 65%);
+        color: var(--gold);
+        font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 32px auto;
+        padding: 0 18px;
+      }
+
+      .card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        padding: 28px 30px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72);
+      }
+
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .badge {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 3px 8px;
+        background: var(--bg-chip);
+        border: 1px solid var(--border);
+        color: var(--gold-bright);
+      }
+
+      .badge.dev {
+        color: var(--cyan);
+        border-color: rgba(56, 189, 248, 0.45);
+        background: #0d2030;
+      }
+
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: clamp(26px, 4vw, 36px);
+        font-weight: 900;
+        color: var(--gold-bright);
+        letter-spacing: 0.02em;
+      }
+
+      .tagline {
+        margin: 0;
+        color: var(--text);
+        font-size: 16px;
+        max-width: 620px;
+      }
+
+      .cta-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .play-btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 16px;
+        text-decoration: none;
+        padding: 13px 24px;
+        border-radius: 3px;
+        box-shadow: 0 3px 0 var(--accent-shadow);
+        transition: transform 0.1s ease, filter 0.15s ease;
+      }
+
+      .play-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .cta-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      h2 {
+        margin: 26px 0 12px 0;
+        font-size: 19px;
+        font-weight: 900;
+        color: var(--gold-bright);
+      }
+
+      .encounters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 14px;
+      }
+
+      .enc-box {
+        background: var(--bg-sub);
+        border: 1px solid var(--border);
+        padding: 16px 18px;
+      }
+
+      .enc-meta {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 4px;
+      }
+
+      .enc-box h3 {
+        margin: 0 0 10px 0;
+        font-size: 17px;
+        font-weight: 900;
+        color: var(--gold);
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      strong {
+        color: var(--gold-bright);
+      }
+
+      .controls-list {
+        background: var(--bg-sub);
+        border: 1px solid var(--border);
+        padding: 16px 20px;
+      }
+
+      kbd {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 12px;
+        padding: 1px 6px;
+        background: #0d1018;
+        border: 1px solid #4c5368;
+        color: var(--gold-bright);
+      }
+
+      .legal {
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .footer-links {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer-links a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <header class="hero">
+          <div>
+            <div class="badges">
+              <span class="badge">Free HTML5 Browser Sim</span>
+              <span class="badge">Single-Player · HD-2D Pixel Art</span>
+              <span class="badge dev">In Development</span>
+            </div>
+            <h1>Allagan Simulacrum</h1>
+            <p class="tagline">
+              Free single-player browser-based <em>FINAL FANTASY XIV</em> raid practice simulator in retro HD-2D pixel
+              art — practice high-end mechanics stress-free, solo or with AI party bots.
+            </p>
+          </div>
+          <div class="cta-col">
+            <a class="play-btn" href="https://naminar.itch.io/allagan-simulacrum" rel="noopener">
+              Run Simulator on itch.io
+            </a>
+            <span class="cta-note">No download · Keyboard &amp; Gamepad</span>
+          </div>
+        </header>
+
+        <h2>Included Encounters</h2>
+        <div class="encounters-grid">
+          <article class="enc-box">
+            <div class="enc-meta">Dawntrail · Field Operation · Solo</div>
+            <h3>The Forked Tower: Magic (Extreme) — Necrophobia</h3>
+            <ul>
+              <li>
+                <strong>Death Shroud 1:</strong> Sequential <em>Ancient Fire III</em>, <em>Ancient Blizzard III</em>, and
+                <em>Ancient Thunder III</em> head safe-spot recognition
+              </li>
+              <li>
+                <strong>Death Shroud 2 — Dig Three Graves:</strong> <em>Severed Dark Current</em> Exa-lines, stored
+                elemental heads, and <em>Vacuum Wave</em>
+              </li>
+              <li>
+                <strong>Death Shroud 3 — Fertile Ground:</strong> <em>Spell Procession</em>, <em>Growing Dread</em>
+                (Blue) / <em>Growing Panic</em> (Pink) half-arena swaps &amp; boss element overlaps
+              </li>
+            </ul>
+          </article>
+
+          <article class="enc-box">
+            <div class="enc-meta">Shadowbringers · Ultimate · Solo + AI Party Bots</div>
+            <h3>The Epic of Alexander (TEA) Phase 4 — Perfect Alexander</h3>
+            <ul>
+              <li>
+                <strong>Final Word:</strong> <em>Ordained Motion / Stillness</em>, <em>Optical Sight</em>, and
+                <em>Light / Dark Beacon</em> forced march &amp; tethers
+              </li>
+              <li>
+                <strong>Fate Calibration α (Alpha):</strong> Clone projections, <em>Defamation</em>,
+                <em>Shared Sentence</em>, and double Motion/Stillness checks
+              </li>
+              <li>
+                <strong>Fate Calibration β (Beta):</strong> Light/Dark tethers, <em>Optical Sight</em>, and
+                <em>Radiant Sacrament</em>
+              </li>
+              <li>
+                <strong>Almighty Judgment:</strong> Multi-wave <em>Trine</em> safe-spot dodges and stack resolution
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <h2>Controls &amp; Features</h2>
+        <div class="controls-list">
+          <ul>
+            <li>
+              <strong>Stress-free Entry Screen:</strong> Pick your expansion, boss, and mechanic before any timer starts
+            </li>
+            <li>
+              <strong>Movement &amp; Camera:</strong> <kbd>WASD</kbd> (<kbd>Q</kbd>/<kbd>E</kbd> strafe in Standard
+              Type) or controller to move · <kbd>LMB</kbd>/<kbd>RMB</kbd> drag to orbit camera (<kbd>LMB+RMB</kbd> hold
+              to run)
+            </li>
+            <li>
+              <strong>Actions &amp; Sim Shortcuts:</strong> <kbd>1</kbd> Sprint · <kbd>2</kbd> Arm's Length ·
+              <kbd>Space</kbd> Jump · <kbd>P</kbd> Pause/Freeze · <kbd>R</kbd> Restart
+            </li>
+            <li>
+              <strong>Customization &amp; Audio:</strong> <kbd>F1</kbd> Keybinds &amp; Legacy/Standard Settings ·
+              <kbd>F2</kbd> Drag-and-Anchor HUD Layout · 8-bit chiptune BGM &amp; SFX controls
+            </li>
+          </ul>
+        </div>
+
+        <p class="legal">
+          FINAL FANTASY XIV © SQUARE ENIX. All Rights Reserved. Unofficial, free, non-commercial fan-made practice
+          tool. Not affiliated with or endorsed by Square Enix.
+        </p>
+
+        <div class="footer-links">
+          <a href="https://naminar.itch.io/allagan-simulacrum" rel="noopener">Allagan Simulacrum on itch.io</a> ·
+          <a href="https://naminar.itch.io" rel="noopener">More by Naminar</a> ·
+          <a href="https://github.com/Beletre/allagan-simulacrum" rel="noopener">GitHub Info Page</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
