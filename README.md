@@ -23,6 +23,12 @@
 - **Fate Calibration β (Beta)** — Light/Dark tethers, *Optical Sight*, *Radiant Sacrament*, and clone dodge patterns
 - **Almighty Judgment** — Sequential *Trine* ground AoEs and *Irresistible Grace* stack
 
+### Endwalker — Futures Rewritten (Ultimate) · FRU Phase 2: Usurper of Frost *(Solo + AI Party Bots)*
+- **Diamond Dust** — *Axe / Scythe Kick* in-out, *House of Light* cardinal proteans, *Frigid Stone* ice baits & *Frigid Needle* stars
+- **Icicle Impact & Heavenly Strike** — Three alternating edge-circle waves with a 12-yalm centre knockback
+- **Sinbound Holy** — Four healer stacks with lingering frost voidzones
+- **Shining Armor & Thin Ice** — Gaze turn-away, then 32-yalm ice slides through *Twin Stillness / Twin Silence* cleaves
+
 ---
 
 ## Features & Controls
